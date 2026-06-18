@@ -126,52 +126,52 @@ for ii = 1:n
             stickDef.count(1) = setLength;
             stickDef = repmat(stickDef,1,leadingNumber); % Multiple subgoals
         elseif subgoal == "KINGS"
-            stickDef.type(1) = STICK_TYPES.DENOMINATION;
-            stickDef.denomination(1) = 13;
+            stickDef.type(1) = STICK_TYPES.RANK;
+            stickDef.RANK(1) = 13;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "QUEENS"
-            stickDef.type(1) = STICK_TYPES.DENOMINATION;
-            stickDef.denomination(1) = 12;
+            stickDef.type(1) = STICK_TYPES.RANK;
+            stickDef.RANK(1) = 12;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "JACKS"
-            stickDef.type(1) = STICK_TYPES.DENOMINATION;
-            stickDef.denomination(1) = 11;
+            stickDef.type(1) = STICK_TYPES.RANK;
+            stickDef.RANK(1) = 11;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "TENS"
-            stickDef.type(1) = STICK_TYPES.DENOMINATION;
-            stickDef.denomination(1) = 10;
+            stickDef.type(1) = STICK_TYPES.RANK;
+            stickDef.RANK(1) = 10;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "NINES"
-            stickDef.type(1) = STICK_TYPES.DENOMINATION;
-            stickDef.denomination(1) = 9;
+            stickDef.type(1) = STICK_TYPES.RANK;
+            stickDef.RANK(1) = 9;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "EIGHTS"
-            stickDef.type(1) = STICK_TYPES.DENOMINATION;
-            stickDef.denomination(1) = 8;
+            stickDef.type(1) = STICK_TYPES.RANK;
+            stickDef.RANK(1) = 8;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "SEVENS"
-            stickDef.type(1) = STICK_TYPES.DENOMINATION;
-            stickDef.denomination(1) = 7;
+            stickDef.type(1) = STICK_TYPES.RANK;
+            stickDef.RANK(1) = 7;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "SIXES"
-            stickDef.type(1) = STICK_TYPES.DENOMINATION;
-            stickDef.denomination(1) = 6;
+            stickDef.type(1) = STICK_TYPES.RANK;
+            stickDef.RANK(1) = 6;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "FIVES"
-            stickDef.type(1) = STICK_TYPES.DENOMINATION;
-            stickDef.denomination(1) = 5;
+            stickDef.type(1) = STICK_TYPES.RANK;
+            stickDef.RANK(1) = 5;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "FOURS"
-            stickDef.type(1) = STICK_TYPES.DENOMINATION;
-            stickDef.denomination(1) = 4;
+            stickDef.type(1) = STICK_TYPES.RANK;
+            stickDef.RANK(1) = 4;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "THREES"
-            stickDef.type(1) = STICK_TYPES.DENOMINATION;
-            stickDef.denomination(1) = 3;
+            stickDef.type(1) = STICK_TYPES.RANK;
+            stickDef.RANK(1) = 3;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "ACES"
-            stickDef.type(1) = STICK_TYPES.DENOMINATION;
-            stickDef.denomination(1) = 1;
+            stickDef.type(1) = STICK_TYPES.RANK;
+            stickDef.RANK(1) = 1;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "ODD CARDS"
             stickDef.type(1) = STICK_TYPES.PARITY;

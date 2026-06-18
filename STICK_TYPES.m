@@ -8,7 +8,7 @@ classdef STICK_TYPES < int32
         RAINBOW_RUN(4)
         MIXEDSUIT_RUN(5)
         ALTCOLOR_RUN(6)
-        DENOMINATION(7) % "5 KINGS"
+        RANK(7) % "5 KINGS"
         PARITY(8) % "11 ODD CARDS"
         BOUNDED(9) % Value face value is bounded, e.h. <= 7
         SUIT(10) % "7 HEARTS"
