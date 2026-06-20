@@ -2,10 +2,11 @@ classdef Card
     % Card - class to represent a single playing card
 
     properties
-        rank(1,1) % 1...13 (ACE..KING)
-        suit(1,1) % 1=CLUBS, 2=DIAMONDS, 3=HEARTS, 4=SPADES
-        deck(1,1) = 1 % deck index
-        isWild = false
+        rank(1,1) = 0 % 1...13 (ACE..KING)
+        suit(1,1) = 0 % 1=CLUBS, 2=DIAMONDS, 3=HEARTS, 4=SPADES
+        deck(1,1) = 0 % deck index
+        id(1,1) = 0 % Unique card identity within a CardDeck
+        isWild(1,1) logical = false
     end
 
     methods
@@ -34,13 +35,22 @@ classdef Card
                 case {11}, d = "J"; L = "JACK";
                 case {12}, d = "Q"; L = "QUEEN";
                 case {13}, d = "K"; L = "KING";
+                otherwise, d = "?"; L = "UNKNOWN";
             end
             suits = '♣♦♥♠';
             suits_L = ["CLUBS","DIAMONDS","HEARTS","SPADES"];
             if longform
-                txt = sprintf("%s %s", L, suits_L(me.suit));
+                if me.suit >= 1 && me.suit <= numel(suits_L)
+                    txt = sprintf("%s %s", L, suits_L(me.suit));
+                else
+                    txt = L;
+                end
             else
-                txt = sprintf("%s%s", d, suits(me.suit));
+                if me.suit >= 1 && me.suit <= numel(suits)
+                    txt = sprintf("%s%s", d, suits(me.suit));
+                else
+                    txt = d;
+                end
             end
         end % function char
 

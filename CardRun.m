@@ -94,45 +94,43 @@ classdef CardRun < Meld
                 return;
             end
             
-            % Grab the exact number of wildcards we need from the pool
-            wildsToUse = availableWilds(1:wildsNeeded);
-            
-            % Generate all valid concrete card arrays from our pools
-            combos = obj.buildCombinations(matchPool, wildsToUse);
+            % Generate every valid concrete card array from natural choices
+            % and every possible wildcard selection.
+            combos = obj.buildCombinations(matchPool, availableWilds, wildsNeeded);
         end
         
-        function permList = buildCombinations(obj, matchPool, wildsToUse)
-            dummyCard = Card(); 
-            gridPool = matchPool;
-            wildSlots = false(1, obj.Size);
+        function combos = buildCombinations(obj, matchPool, availableWilds, wildsNeeded)
+            wildCombos = chooseCardCombinations(availableWilds, wildsNeeded);
+            combos = {};
             
-            for i = 1:obj.Size
-                if isempty(gridPool{i})
-                    gridPool{i} = dummyCard; 
-                    wildSlots(i) = true;
-                end
+            for wildIdx = 1:numel(wildCombos)
+                windowCombos = obj.buildWindowCombinations( ...
+                    matchPool, wildCombos{wildIdx}, 1, 1, Card.empty(1, 0));
+                combos = [combos, windowCombos]; %#ok<AGROW>
+            end
+        end
+        
+        function combos = buildWindowCombinations(obj, matchPool, wildsToUse, rankIndex, wildIndex, partialCombo)
+            if rankIndex > obj.Size
+                combos = {partialCombo};
+                return
             end
             
-            % Generate the Cartesian product grid
-            grids = cell(1, obj.Size);
-            [grids{:}] = ndgrid(gridPool{:});
-            
-            numCombos = numel(grids{1});
-            permList = cell(1, numCombos);
-            
-            for idx = 1:numCombos
-                combo = repmat(dummyCard, 1, obj.Size);
-                
-                wildCounter = 1;
-                for r = 1:obj.Size
-                    if wildSlots(r)
-                        combo(r) = wildsToUse(wildCounter);
-                        wildCounter = wildCounter + 1;
-                    else
-                        combo(r) = grids{r}(idx);
-                    end
+            combos = {};
+            if isempty(matchPool{rankIndex})
+                nextCombo = partialCombo;
+                nextCombo(1, end+1) = wildsToUse(wildIndex);
+                combos = obj.buildWindowCombinations( ...
+                    matchPool, wildsToUse, rankIndex + 1, wildIndex + 1, nextCombo);
+            else
+                matchingCards = matchPool{rankIndex};
+                for cardIdx = 1:numel(matchingCards)
+                    nextCombo = partialCombo;
+                    nextCombo(1, end+1) = matchingCards(cardIdx);
+                    nextCombos = obj.buildWindowCombinations( ...
+                        matchPool, wildsToUse, rankIndex + 1, wildIndex, nextCombo);
+                    combos = [combos, nextCombos]; %#ok<AGROW>
                 end
-                permList{idx} = combo;
             end
         end
     end

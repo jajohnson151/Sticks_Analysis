@@ -17,6 +17,7 @@ classdef STICK_TYPES < int32
         SAME_COLOR(13)
         COLOR(14) % 8 RED CARDS
         MULTI_RUN(15) % "9 CARDS IN RUNS"
+        CONSECUTIVE_PAIRS(16) % "3 CONSECUTIVE PAIRS"
     end
 end % classdef STICK_TYPES
 

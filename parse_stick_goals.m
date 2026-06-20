@@ -1,4 +1,4 @@
-function parse_stick_goals(goals)
+function goalDefList = parse_stick_goals(goals)
 % parse_stick_goals
 
 arguments
@@ -127,51 +127,51 @@ for ii = 1:n
             stickDef = repmat(stickDef,1,leadingNumber); % Multiple subgoals
         elseif subgoal == "KINGS"
             stickDef.type(1) = STICK_TYPES.RANK;
-            stickDef.RANK(1) = 13;
+            stickDef.rank(1) = 13;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "QUEENS"
             stickDef.type(1) = STICK_TYPES.RANK;
-            stickDef.RANK(1) = 12;
+            stickDef.rank(1) = 12;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "JACKS"
             stickDef.type(1) = STICK_TYPES.RANK;
-            stickDef.RANK(1) = 11;
+            stickDef.rank(1) = 11;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "TENS"
             stickDef.type(1) = STICK_TYPES.RANK;
-            stickDef.RANK(1) = 10;
+            stickDef.rank(1) = 10;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "NINES"
             stickDef.type(1) = STICK_TYPES.RANK;
-            stickDef.RANK(1) = 9;
+            stickDef.rank(1) = 9;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "EIGHTS"
             stickDef.type(1) = STICK_TYPES.RANK;
-            stickDef.RANK(1) = 8;
+            stickDef.rank(1) = 8;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "SEVENS"
             stickDef.type(1) = STICK_TYPES.RANK;
-            stickDef.RANK(1) = 7;
+            stickDef.rank(1) = 7;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "SIXES"
             stickDef.type(1) = STICK_TYPES.RANK;
-            stickDef.RANK(1) = 6;
+            stickDef.rank(1) = 6;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "FIVES"
             stickDef.type(1) = STICK_TYPES.RANK;
-            stickDef.RANK(1) = 5;
+            stickDef.rank(1) = 5;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "FOURS"
             stickDef.type(1) = STICK_TYPES.RANK;
-            stickDef.RANK(1) = 4;
+            stickDef.rank(1) = 4;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "THREES"
             stickDef.type(1) = STICK_TYPES.RANK;
-            stickDef.RANK(1) = 3;
+            stickDef.rank(1) = 3;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "ACES"
             stickDef.type(1) = STICK_TYPES.RANK;
-            stickDef.RANK(1) = 1;
+            stickDef.rank(1) = 1;
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "ODD CARDS"
             stickDef.type(1) = STICK_TYPES.PARITY;
@@ -213,19 +213,19 @@ for ii = 1:n
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "DIAMONDS"
             stickDef.type(1) = STICK_TYPES.SAME_SUIT;
-            stickDef.color_list = [1 2 3 4]; % Clubs, Diamonds, Hearts, Spades
+            stickDef.color_list = 2; % Clubs, Diamonds, Hearts, Spades
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "HEARTS"
             stickDef.type(1) = STICK_TYPES.SAME_SUIT;
-            stickDef.color_list = 2; % Clubs, Diamonds, Hearts, Spades
+            stickDef.color_list = 3; % Clubs, Diamonds, Hearts, Spades
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "SPADES"
             stickDef.type(1) = STICK_TYPES.SAME_SUIT;
-            stickDef.color_list = 3; % Clubs, Diamonds, Hearts, Spades
+            stickDef.color_list = 4; % Clubs, Diamonds, Hearts, Spades
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "SAME COLOR"
             stickDef.type(1) = STICK_TYPES.SAME_COLOR;
-            stickDef.color_list = 4; % Clubs, Diamonds, Hearts, Spades
+            stickDef.color_list = [1 2]; % 1=red, 2=black
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "SAME SUIT"
             stickDef.type(1) = STICK_TYPES.SAME_SUIT;
@@ -233,19 +233,19 @@ for ii = 1:n
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "RED CARDS"
             stickDef.type(1) = STICK_TYPES.SAME_COLOR;
-            stickDef.color_list = [1 3]; % Clubs, Diamonds, Hearts, Spades
+            stickDef.color_list = 1; % 1=red, 2=black
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "BLACK CARDS"
             stickDef.type(1) = STICK_TYPES.SAME_COLOR;
-            stickDef.color_list = [2 4]; % Clubs, Diamonds, Hearts, Spades
+            stickDef.color_list = 2; % 1=red, 2=black
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "CARDS OF ONE SUIT"
             stickDef.type(1) = STICK_TYPES.SAME_SUIT;
-            stickDef.color_list = [2 4]; % Clubs, Diamonds, Hearts, Spades
+            stickDef.color_list = [1 2 3 4]; % Clubs, Diamonds, Hearts, Spades
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "CARDS OF ANOTHER SUIT"
             stickDef.type(1) = STICK_TYPES.ANOTHER_SUIT;
-            stickDef.color_list = [2 4]; % Clubs, Diamonds, Hearts, Spades
+            stickDef.color_list = [1 2 3 4]; % Clubs, Diamonds, Hearts, Spades
             stickDef.count(1) = leadingNumber;
         elseif subgoal == "CARDS EACH OF ALL 4 SUITS"
             for suit = 1:4
@@ -255,8 +255,8 @@ for ii = 1:n
                 stickDef(suit).allowWilds(1) = ~no_wilds;
             end
         elseif subgoal == "CONSECUTIVE PAIRS"
-            % Ignore
-            stickDef.type(1) = STICK_TYPES.SPECIAL;
+            stickDef.type(1) = STICK_TYPES.CONSECUTIVE_PAIRS;
+            stickDef.count(1) = leadingNumber;
         elseif subgoal == "CARDS IN RUNS"
             stickDef.type(1) = STICK_TYPES.MULTI_RUN;
             stickDef.count(1) = leadingNumber;

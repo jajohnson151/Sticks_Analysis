@@ -24,15 +24,17 @@ classdef CardDeck < handle
                         count = count + 1;
                         me.cards(count).rank = rank;
                         me.cards(count).suit = suit;
-                        me.cards(count).deck = suit;
+                        me.cards(count).deck = deck;
+                        me.cards(count).id = count;
                         me.cards(count).isWild = rank == 2;
                     end % for rank
                 end % for suit
                 for jokers = 1:2
                     count = count + 1;
                     me.cards(count).rank = 2; % No real "Jokers", just use a 2
-                    me.cards(count).suit = suit;
-                    me.cards(count).deck = suit;
+                    me.cards(count).suit = jokers;
+                    me.cards(count).deck = deck;
+                    me.cards(count).id = count;
                     me.cards(count).isWild = true;
                 end
             end % for deck
